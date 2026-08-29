@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>InternX | Smart Internship Finder</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        Intern<span>X</span>
+    </div>
+
+    <div class="nav-links">
+
+        <a href="/">Home</a>
+
+        <a href="/internships">
+            Internships
+        </a>
+
+        {% if session.get("user_id") %}
+
+        <a href="/dashboard">
+            Dashboard
+        </a>
+
+        <a href="/logout">
+            Logout
+        </a>
+
+        {% else %}
+
+        <a href="/login">
+            Login
+        </a>
+
+        <a href="/register"
+           class="signup">
+            Get Started
+        </a>
+
+        {% endif %}
+
+    </div>
+
+</nav>
+
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <p class="tag">
+            SMART INTERNSHIP DISCOVERY
+        </p>
+
+        <h1>
+            Find Internships
+            <span>That Match You.</span>
+        </h1>
+
+        <p>
+            Tell us your skills and InternX will find
+            internship opportunities that match your
+            career interests.
+        </p>
+
+
+        <!-- SMART SEARCH -->
+
+        <form action="/recommend"
+              method="POST"
+              class="search-box">
+
+            <input
+                type="text"
+                name="skills"
+                placeholder="Enter skills e.g. Python, HTML, CSS"
+                required
+            >
+
+            <button type="submit">
+                Find Matches →
+            </button>
+
+        </form>
+
+
+        <!-- QUICK SKILLS -->
+
+        <div style="margin-top:15px;">
+
+            <small style="color:#777;">
+                Try:
+                Python • Java • HTML • CSS • JavaScript
+            </small>
+
+        </div>
+
+
+        <!-- STATS -->
+
+        <div class="stats">
+
+            <div>
+                <h2>500+</h2>
+                <span>Internships</span>
+            </div>
+
+            <div>
+                <h2>100+</h2>
+                <span>Companies</span>
+            </div>
+
+            <div>
+                <h2>92%</h2>
+                <span>Smart Match</span>
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================= JOB PREVIEW ================= -->
+
+    <div class="job-card">
+
+        <span class="match">
+            🎯 92% Match
+        </span>
+
+        <div class="job-icon">
+            💻
+        </div>
+
+        <h3>
+            Python Developer Intern
+        </h3>
+
+        <p class="company">
+            TechNova Solutions
+        </p>
+
+        <p>
+            📍 Remote
+        </p>
+
+        <p>
+            💰 ₹15,000 / month
+        </p>
+
+
+        <div class="skills">
+
+            <span>Python</span>
+            <span>Flask</span>
+            <span>SQL</span>
+
+        </div>
+
+
+        <button
+            class="view-btn"
+            onclick="window.location.href='/internships'">
+
+            View Internship
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= FEATURES ================= -->
+
+<section class="features">
+
+    <div class="section-title">
+
+        <div>
+            WHY INTERNX?
+        </div>
+
+        <h2>
+            Internship Search, Made Smarter.
+        </h2>
+
+        <p>
+            Stop searching through hundreds of irrelevant
+            opportunities. Let InternX do the matching.
+        </p>
+
+    </div>
+
+
+    <div class="feature-container">
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                🎯
+            </div>
+
+            <h3>
+                Smart Matching
+            </h3>
+
+            <p>
+                Our matching system compares your skills
+                with internship requirements and calculates
+                a match percentage.
+            </p>
+
+        </div>
+
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                🔍
+            </div>
+
+            <h3>
+                Easy Search
+            </h3>
+
+            <p>
+                Search internships by title, company,
+                skills and location.
+            </p>
+
+        </div>
+
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                📍
+            </div>
+
+            <h3>
+                Location Filter
+            </h3>
+
+            <p>
+                Find opportunities in your preferred city
+                or choose remote internships.
+            </p>
+
+        </div>
+
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                💼
+            </div>
+
+            <h3>
+                Career Opportunities
+            </h3>
+
+            <p>
+                Discover opportunities designed to help
+                you build real-world experience.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= ABOUT ================= -->
+
+<section class="about">
+
+    <div class="about-content">
+
+        <p class="tag">
+            HOW IT WORKS
+        </p>
+
+        <h2>
+            Your Skills.
+            Our Matching.
+            Your Opportunity.
+        </h2>
+
+        <p>
+            InternX simplifies internship discovery.
+            Enter the skills you already know and our
+            matching system compares them with available
+            internship requirements.
+        </p>
+
+        <p>
+            The better your skills match the internship,
+            the higher your match percentage.
+        </p>
+
+    </div>
+
+
+    <div class="about-box">
+
+        <div class="big-number">
+            92%
+        </div>
+
+        <p>
+            Average Match Accuracy
+        </p>
+
+        <div class="progress">
+
+            <div></div>
+
+        </div>
+
+        <small>
+            Skill-based recommendation
+        </small>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= CTA ================= -->
+
+<section class="cta">
+
+    <h2>
+        Ready to Find Your Internship?
+    </h2>
+
+    <p>
+        Enter your skills and discover opportunities
+        that match your profile.
+    </p>
+
+    <a href="/internships">
+        Explore Internships →
+    </a>
+
+</section>
+
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <div class="footer-logo">
+        Intern<span>X</span>
+    </div>
+
+    <p>
+        Smart Internship Finder for Students
+    </p>
+
+    <p class="copyright">
+        © 2026 InternX. All rights reserved.
+    </p>
+
+</footer>
+
+
+</body>
+
+</html>

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | InternX</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        Intern<span>X</span>
+    </div>
+
+    <div class="nav-links">
+
+        <a href="/">
+            Home
+        </a>
+
+        <a href="/internships">
+            Internships
+        </a>
+
+        <a href="/logout">
+            Logout
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<!-- DASHBOARD -->
+
+<main class="dashboard">
+
+
+    <!-- HEADER -->
+
+    <div class="dashboard-header">
+
+        <div>
+
+            <p class="tag">
+                STUDENT DASHBOARD
+            </p>
+
+            <h1>
+                Welcome, {{ name }} 👋
+            </h1>
+
+            <p>
+                Find and track internship opportunities
+                that match your skills.
+            </p>
+
+        </div>
+
+
+        <a href="/internships"
+           class="dashboard-btn">
+
+            Find Internships →
+
+        </a>
+
+    </div>
+
+
+
+    <!-- STATS -->
+
+    <div class="dashboard-stats">
+
+
+        <div class="dashboard-stat">
+
+            <div class="stat-icon">
+                💼
+            </div>
+
+            <div>
+
+                <h2>
+                    {{ internships|length }}
+                </h2>
+
+                <p>
+                    Available Internships
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="dashboard-stat">
+
+            <div class="stat-icon">
+                🎯
+            </div>
+
+            <div>
+
+                <h3>
+                    Smart
+                </h3>
+
+                <p>
+                    Skill Matching
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="dashboard-stat">
+
+            <div class="stat-icon">
+                🔍
+            </div>
+
+            <div>
+
+                <h2>
+                    24/7
+                </h2>
+
+                <p>
+                    Opportunity Search
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="dashboard-stat">
+
+            <div class="stat-icon">
+                🚀
+            </div>
+
+            <div>
+
+                <h2>
+                    Ready
+                </h2>
+
+                <p>
+                    Start Applying
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- RECOMMENDED -->
+
+    <div class="section-header">
+
+        <div>
+
+            <h2>
+                Recommended Internships
+            </h2>
+
+        </div>
+
+        <a href="/internships">
+            View All →
+        </a>
+
+    </div>
+
+
+
+    <!-- CARDS -->
+
+    <div class="internship-grid">
+
+
+        {% for internship in internships[:6] %}
+
+
+        <div class="internship-card">
+
+
+            <div class="card-top">
+
+                <div class="company-logo">
+                    💼
+                </div>
+
+                <span class="match-badge">
+                    🎯 Smart Match
+                </span>
+
+            </div>
+
+
+            <h3>
+                {{ internship["title"] }}
+            </h3>
+
+
+            <p class="company-name">
+                {{ internship["company"] }}
+            </p>
+
+
+            <div class="job-details">
+
+                <span>
+                    📍 {{ internship["location"] }}
+                </span>
+
+                <span>
+                    💰 {{ internship["stipend"] }}
+                </span>
+
+            </div>
+
+
+            <div class="card-skills">
+
+                {% for skill in internship["skills"].split(",") %}
+
+                <span>
+                    {{ skill.strip() }}
+                </span>
+
+                {% endfor %}
+
+            </div>
+
+
+            <p class="description">
+
+                {{ internship["description"] }}
+
+            </p>
+
+
+            <div class="card-bottom">
+
+                <button
+                    type="button"
+                    onclick="saveInternship(this)">
+
+                    ♡ Save
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="apply-small"
+                    onclick="applyInternship('{{ internship['title'] }}')">
+
+                    Apply →
+
+                </button>
+
+            </div>
+
+
+        </div>
+
+
+        {% endfor %}
+
+
+    </div>
+
+
+</main>
+
+
+<script src="{{ url_for('static', filename='js/script.js') }}">
+</script>
+
+</body>
+
+</html>

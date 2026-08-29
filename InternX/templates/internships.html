@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Internships | InternX</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        Intern<span>X</span>
+    </div>
+
+    <div class="nav-links">
+
+        <a href="/">
+            Home
+        </a>
+
+        <a href="/internships">
+            Internships
+        </a>
+
+        {% if session.get("user_id") %}
+
+        <a href="/dashboard">
+            Dashboard
+        </a>
+
+        <a href="/logout">
+            Logout
+        </a>
+
+        {% else %}
+
+        <a href="/login">
+            Login
+        </a>
+
+        <a href="/register"
+           class="signup">
+            Get Started
+        </a>
+
+        {% endif %}
+
+    </div>
+
+</nav>
+
+
+
+<!-- ================= PAGE ================= -->
+
+<main class="internships-page">
+
+
+    <div class="page-heading">
+
+        <p class="tag">
+            SMART RECOMMENDATIONS
+        </p>
+
+        <h1>
+            Internship Matches
+        </h1>
+
+        {% if skills %}
+
+        <p>
+            Showing opportunities matching:
+            <strong>{{ skills }}</strong>
+        </p>
+
+        {% else %}
+
+        <p>
+            Explore internships based on your skills
+            and career interests.
+        </p>
+
+        {% endif %}
+
+    </div>
+
+
+
+    <!-- ================= SEARCH ================= -->
+
+    <div class="filter-section">
+
+        <input
+            type="text"
+            id="internshipSearch"
+            placeholder="🔍 Search title, company or skill..."
+            value="{{ search }}"
+        >
+
+
+        <select id="locationFilter">
+
+            <option value="all">
+                All Locations
+            </option>
+
+            <option value="Remote"
+                {% if location == "Remote" %}selected{% endif %}>
+                Remote
+            </option>
+
+            <option value="Bangalore"
+                {% if location == "Bangalore" %}selected{% endif %}>
+                Bangalore
+            </option>
+
+            <option value="Delhi"
+                {% if location == "Delhi" %}selected{% endif %}>
+                Delhi
+            </option>
+
+            <option value="Mumbai"
+                {% if location == "Mumbai" %}selected{% endif %}>
+                Mumbai
+            </option>
+
+            <option value="Pune"
+                {% if location == "Pune" %}selected{% endif %}>
+                Pune
+            </option>
+
+        </select>
+
+    </div>
+
+
+
+    <!-- ================= RESULTS ================= -->
+
+    <div class="internship-grid"
+         id="internshipGrid">
+
+
+        {% for internship in internships %}
+
+
+        <div class="internship-card"
+
+             data-location="{{ internship['location'] }}"
+
+             data-search="
+             {{ internship['title'] }}
+             {{ internship['company'] }}
+             {{ internship['skills'] }}
+             ">
+
+
+            <!-- CARD TOP -->
+
+            <div class="card-top">
+
+                <div class="company-logo">
+                    💼
+                </div>
+
+
+                {% if internship['match'] >= 70 %}
+
+                <span class="match-badge">
+                    🎯 {{ internship['match'] }}% Match
+                </span>
+
+                {% elif internship['match'] >= 40 %}
+
+                <span class="match-badge">
+                    ⭐ {{ internship['match'] }}% Match
+                </span>
+
+                {% else %}
+
+                <span class="match-badge">
+                    {{ internship['match'] }}% Match
+                </span>
+
+                {% endif %}
+
+            </div>
+
+
+
+            <!-- TITLE -->
+
+            <h3>
+                {{ internship['title'] }}
+            </h3>
+
+
+            <p class="company-name">
+                {{ internship['company'] }}
+            </p>
+
+
+
+            <!-- DETAILS -->
+
+            <div class="job-details">
+
+                <span>
+                    📍 {{ internship['location'] }}
+                </span>
+
+                <span>
+                    💰 {{ internship['stipend'] }}
+                </span>
+
+            </div>
+
+
+
+            <!-- SKILLS -->
+
+            <div class="card-skills">
+
+                {% for skill in internship['skills'].split(",") %}
+
+                <span>
+                    {{ skill.strip() }}
+                </span>
+
+                {% endfor %}
+
+            </div>
+
+
+
+            <!-- DESCRIPTION -->
+
+            <p class="description">
+                {{ internship['description'] }}
+            </p>
+
+
+
+            <!-- BUTTONS -->
+
+            <div class="card-bottom">
+
+                <button
+                    type="button"
+                    onclick="saveInternship(this)">
+
+                    ♡ Save
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="apply-small"
+                    onclick="applyInternship('{{ internship['title'] }}')">
+
+                    Apply →
+
+                </button>
+
+            </div>
+
+
+        </div>
+
+
+        {% endfor %}
+
+
+    </div>
+
+
+
+    <!-- NO RESULTS -->
+
+    <p id="noResults"
+       class="no-results">
+
+        No internships found.
+
+    </p>
+
+
+</main>
+
+
+
+<script src="{{ url_for('static', filename='js/script.js') }}">
+</script>
+
+
+</body>
+
+</html>
